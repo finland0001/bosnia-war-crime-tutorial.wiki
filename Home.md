@@ -14,21 +14,35 @@ You can access basic functions with `Game` table.
 | [GetItem](#GetItem) | returns ItemInfo if exists, otherwise `nil`|
 | [SetFPSLimit](#SetFPSLimit) | Sets game's max FPS limit to X |
  
+# Callbacks
+| Function | Description |
+| ------------- |:-------------:|
+| [Create](#Create) | Creates a callback for certain function |
+| [Remove](#Remove) | Removes certain function|
+ 
+# Timer
+| Function | Description |
+| ------------- |:-------------:|
+| [Create](#TimerCreate) | Creates a timer with certain call interval |
+| [Remove](#TimerRemove) | Removes certain timer|
+ 
+***
+
  
 # SendPacket
 ```Game.SendPacket(type, text)```
 
 Sends a text packet to the server.
 
-Usage:
+Example usage:
 ```lua
 Game.SendPacket(2, "action|input\ntext|Hello World!")
 ```
 
 # SendPacketRaw
-Sends a raw packet to the server. Takes [packet](#packet) as parameter.
+Sends a [TankUpdatePacket](#TankUpdatePacket) to the server. Takes [packet](#packet) as parameter.
 
-Example of usage:
+Example usage:
 ```lua
 local packet = TankUpdatePacket()
 Game.SendPacketRaw(packet)
@@ -37,7 +51,7 @@ Game.SendPacketRaw(packet)
 # ProcessTankUpdatePacket
 Emulates a [TankUpdatePacket](#TankUpdatePacket) from the server
 
-Example of usage:
+Example usage:
 ```lua
 local packet = TankUpdatePacket()
 Game.ProcessTankUpdatePacket(packet)
@@ -46,7 +60,7 @@ Game.ProcessTankUpdatePacket(packet)
 # GetLocal
 Returns [NetAvatar](#NetAvatar) if exists, else `nil`
 
-Example of usage:
+Example usage:
 ```lua
 local player = Game.GetLocal()
 if player then
@@ -57,7 +71,7 @@ end
 # GetWorld
 Returns [World](#World) if exists, else `nil`
 
-Example of usage:
+Example usage:
 ```lua
 local world = Game.GetLocal()
 if world then
@@ -69,7 +83,7 @@ end
 # GetItem
 Returns [ItemInfo](#ItemInfo) if exists, else `nil`
 
-Example of usage:
+Example usage:
 ```lua
 local item = Game.GetItem(242) -- 242 is World Lock
 if item then
@@ -77,5 +91,12 @@ if item then
 end
 ```
 
+# SetFPSLimit
+Set max FPS for game, also depends on your screens refresh rate.
+
+Example usage:
+```lua
+Game.SetFPSLimit(144)
+```
 
 
