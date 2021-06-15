@@ -14,6 +14,15 @@ You can access basic functions with `Game` table.
 | [GetItem](#GetItem) | returns ItemInfo if exists, otherwise `nil`|
 | [SetFPSLimit](#SetFPSLimit) | Sets game's max FPS limit to X |
  
+# Engine
+| Function | Description |
+| ------------- |:-------------:|
+| [RandomInt](#RandomInt) | Creates a callback for certain function |
+| [RandomStr](#RandomStr) | Removes certain function |
+| [ShowConsole](#ShowConsole) | Shows console window|
+| [HideConsole](#HideConsole) | Hides console window|
+
+
 # Callbacks
 | Function | Description |
 | ------------- |:-------------:|
@@ -40,6 +49,8 @@ Game.SendPacket(2, "action|input\ntext|Hello World!")
 ```
 
 # SendPacketRaw
+`Game.SendPacketRaw(packet)`
+
 Sends a [TankUpdatePacket](#TankUpdatePacket) to the server. Takes [packet](#packet) as parameter.
 
 Example usage:
@@ -49,12 +60,26 @@ Game.SendPacketRaw(packet)
 ```
 
 # ProcessTankUpdatePacket
+`Game.ProcessTankUpdatePacket(packet)`
+
 Emulates a [TankUpdatePacket](#TankUpdatePacket) from the server
 
 Example usage:
 ```lua
 local packet = TankUpdatePacket()
 Game.ProcessTankUpdatePacket(packet)
+```
+
+# EmulateVarList
+Emulates a [VariantList](#VariantList) from the server
+
+Example usage:
+```lua
+local varList = {}
+varList[1] = { type = 2, value = "OnDialogRequest" }
+varList[2] = { type = 2, value = "set_default_color|`o\nadd_label_with_icon|big| `wPlayer Portal`` |left|1366|\nadd_spacer|small|\nadd_button|socialportal|`wSocial Portal``|noflags|0|0|\nadd_button|missions|`wMarvelous Missions``|noflags|0|0|\nadd_button|gazette|`wGazette``|noflags|0|0|\nadd_button|communityhub|`wCommunity Hub``|noflags|0|0|\nadd_quick_exit|\nend_dialog|playerportal|OK||\n" }
+
+Game.EmulateVarList(varList, -1, 0)
 ```
 
 # GetLocal
@@ -99,4 +124,45 @@ Example usage:
 Game.SetFPSLimit(144)
 ```
 
+ 
+***
+# TankUpdatePacket
 
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| int | type | Packet's type |
+| int | ? | ? |
+| int | count1 | ? |
+| int | count2 | ? |
+| int | netid | NetID of packet |
+| int | packetFlags| |
+| number | structFlags| |
+| int | intData| |
+| number | vec1X| Same as x |
+| number | vec1Y| Same as y |
+| number | vec2X|  |
+| number | vec2Y||
+| number | particleTime| |
+| int | tileY| |
+| int | tileX| |
+
+# VariantList
+Example varlist
+```lua
+local varList = {}
+varList[1] = { type = 2, value = "OnConsoleMessage" }
+varList[2] = { type = 2, value = "Hello World!" }
+
+Game.EmulateVarList(varList, -1, 0)
+```
+# InventoryItem
+
+# NetAvatar
+
+# Tile
+
+# WorldObject
+
+# World
+
+# ItemInfo
