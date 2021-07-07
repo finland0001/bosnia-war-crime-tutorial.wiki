@@ -17,6 +17,7 @@ You can access basic functions with `Game` table.
 # Engine
 | Function | Description |
 | ------------- |:-------------:|
+| [Execute](#Execute) | Executes certain script|
 | [RandomInt](#RandomInt) | Creates a callback for certain function |
 | [RandomStr](#RandomStr) | Removes certain function |
 | [ShowConsole](#ShowConsole) | Shows console window|
@@ -157,12 +158,149 @@ Game.EmulateVarList(varList, -1, 0)
 ```
 # InventoryItem
 
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| int | id | Item ID |
+| int | count | Amount of item |
+| int | flags | Item flags |
+
 # NetAvatar
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| number | x | Player's X position |
+| number | y | Player's Y position |
+| number | sizeX | Player's size X|
+| number | sizeY | Player's size Y|
+| string | name | Player's name |
+| int | netID | NetID of player |
+| bool | facingLeft | Tells if player is facing left or no |
+| int | skinColor | Player's skin color |
+| int | userID | UserID of player |
+| int | country |  |
+| int | isMod | Allows to toggle mod zoom|
+| int | isSuperMod| Togglse mod zoom and long place (Bannable)|
+
+Methods:
+| Method | Description |
+| ------------- |:-------------:|
+| GetInventoryItem(id) | returns inventory item if exists, otherwise nil |
+| GetInventory() | returns [InventoryItem](#InventoryItem) table |
 
 # Tile
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| int | foreground | |
+| int| background | |
+| int| flags| |
 
 # WorldObject
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| int | itemID  | |
+| number| x | |
+| number| y | |
+| int | count | |
+| int | index | |
 
 # World
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| string | name | Returns world name |
+| int | sizeX | Returns X size of world |
+| int | sizeY | Returns Y size of world|
+
+
+| Function | Description |
+| ------------- |:-------------:|
+| GetTile | returns [Tile](#Tile) if exists, otherwise nil |
+| GetPlayer |  returns [NetAvatar](#NetAvatar) if exists, otherwise nil |
+| GetPlayers |  returns [NetAvatar](#NetAvatar) table |
+| GetDrop |  returns [WorldObject](#WorldObject) if exists, otherwise nil |
+| GetDrops |  returns [WorldObject](#WorldObject) table |
 
 # ItemInfo
+
+| Type | Name | Description |
+| ------------- |:-------------:|:-------------:|
+| int | id | item id |
+| int | type | item type |
+| string | name | item name|
+| string | texture | texture name of item |
+| int| textureX |  |
+| int| textureY |  |
+| int| hitsToDestroy|  |
+| int| rarity|  |
+***
+
+# Vector2
+
+| Type | Name |
+| ------------- |:-------------:|
+| int | x |
+| int | y |
+
+Constructor:
+```lua
+Vector2(x, y)
+```
+# Vector3
+
+| Type | Name |
+| ------------- |:-------------:|
+| int | x |
+| int | y |
+| int | z |
+
+Constructor:
+```lua
+ Vector3(x, y, z)
+```
+
+# Execute
+Executes lua code
+
+Example usage:
+```lua
+Engine.Execute("print('Hello World')") -- Prints "Hello World"
+ ```
+
+
+# RandomInt
+Returns random int in range
+
+Example usage:
+```lua
+local number = Engine.RandomInt(0, 100) 
+print(number) -- Prints random integer between 0 and 100
+```
+
+
+# RandomStr
+Returns random string
+
+Example usage:
+```lua
+local str = Engine.RandomStr(10) 
+print(str) --Prints random string
+ ```
+
+# ShowConsole
+Creates console window
+
+Example usage:
+```lua
+Engine.ShowConsole()
+ ```
+
+# HideConsole
+Hides console window
+
+Example usage:
+```lua
+Engine.HideConsole()
+ ```
+
+ 
+
+
+
